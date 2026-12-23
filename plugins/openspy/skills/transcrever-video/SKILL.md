@@ -1,17 +1,17 @@
 ---
 name: transcrever-video
-description: Transcribes a sales video (VSL) or an ad's audio on the user's own computer, for free, and returns timed text. Use when the user asks to transcribe a video or to know what an ad says, and the UltraSpy base has no transcript for it yet.
+description: Transcribes a sales video (VSL) or an ad's audio on the user's own computer, for free, and returns timed text. Use when the user asks to transcribe a video or to know what an ad says, and the OpenSpy base has no transcript for it yet.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Transcribe a video on this computer
 
-Always answer the person in their own language, in plain words. The transcription runs **on the person's machine**, never on UltraSpy's server, and it is free. The person never opens a terminal: **you** install what is missing and run the script.
+Always answer the person in their own language, in plain words. The transcription runs **on the person's machine**, never on OpenSpy's server, and it is free. The person never opens a terminal: **you** install what is missing and run the script.
 
 ## When to use
 
-1. First check whether the base already has the transcript (UltraSpy tools). If it does, use that one and stop.
+1. First check whether the base already has the transcript (OpenSpy tools). If it does, use that one and stop.
 2. If it does not, and you can run programs on the person's machine (Claude Code, Claude Desktop with code execution), follow the steps below.
 3. If you cannot run programs (Claude on the web), say in one line that this chat cannot transcribe, and that only transcripts already in the base can be shown.
 
@@ -32,7 +32,7 @@ Always answer the person in their own language, in plain words. The transcriptio
    - The model downloads the first time (75 MB to 500 MB) and is kept.
    - Use `tiny` on a weak machine or a long video, `base` normally, `small` when the person wants more quality and the machine is good.
    - Without a graphics card, a 1-hour video can take several minutes: tell the person.
-5. The script prints JSON in the shape UltraSpy's save tool accepts:
+5. The script prints JSON in the shape OpenSpy's save tool accepts:
    `{ kind: "transcript", videoUrl, adId?, language, segments: [{ startSeconds, endSeconds, text }], text, model, source: "skill" }`.
    With `--timed-text` it prints only the timed text (`[m:ss] line`), the same format as the site.
 6. Show the text to the person. Save it to their account only if they ask. Saving needs the OpenSpy subscription: if the save answers with `code: "paid_item"`, say so in one line and keep the text here.

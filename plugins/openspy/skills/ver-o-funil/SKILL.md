@@ -2,7 +2,7 @@
 name: ver-o-funil
 description: Walks an offer's sales funnel (quiz, offer page, checkout) in a browser on the user's own computer, for free, and shows every step with the price and the checkout platform. Use when the user says "veja o funil deste anúncio: <link>", "see this funnel", or gives an ad link or page address and wants to know where it leads and what it costs.
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # See the funnel on this computer
@@ -12,7 +12,7 @@ Always answer the person in their own language, in plain words. The walk runs **
 ## When to use
 
 1. The request may come from the extension's button as a prompt like `veja o funil deste anúncio: <link>` (the link may carry an ad id, e.g. `ad_id=123456789012` or an Ads Library address). Use the first address in the message as the starting point.
-2. If you cannot run programs on the person's machine (Claude on the web), say in one line that this chat cannot walk the funnel, and offer what the UltraSpy tools already know about the offer (`get_offer`, `get_page_section`).
+2. If you cannot run programs on the person's machine (Claude on the web), say in one line that this chat cannot walk the funnel, and offer what the OpenSpy tools already know about the offer (`get_offer`).
 3. Never buy anything, never type real personal or card data. The program stops at the checkout.
 
 ## Steps

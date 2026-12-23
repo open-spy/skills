@@ -3,7 +3,7 @@
 Usage: python walk_funnel.py <address> [--out DIR] [--ad-id ID] [--max-steps 25] [--headed]
 
 It saves a screenshot and the text of every step in DIR and prints one JSON report:
-{ "saveItem": <what UltraSpy's save_spy accepts, kind "funnel">, "steps": [...], "checkout": {...} }
+{ "saveItem": <what OpenSpy's save_spy accepts, kind "funnel">, "steps": [...], "checkout": {...} }
 This program stands alone: it needs only Python 3.9+ and the `playwright` package.
 """
 import argparse

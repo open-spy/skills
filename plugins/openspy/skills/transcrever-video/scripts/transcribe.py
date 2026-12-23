@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Transcribes one audio or video file on this machine (faster-whisper) and
-prints the transcript in the shape the UltraSpy save tool accepts (ULT-574).
+prints the transcript in the shape the OpenSpy save tool accepts (ULT-574).
 Nothing is sent anywhere."""
 
 import argparse
