@@ -1,8 +1,8 @@
 ---
-name: achar-ofertas-novas-todo-dia
-description: Sets up one search monitor that reads the ad library every day for a niche, and tells what is new since the last read. Use when the person asks to find new offers or ads of a niche every day, to keep watching a search, "achar ofertas novas todo dia", "monitorar essa pesquisa", or asks what is new today in their niche.
+name: find-new-offers-daily
+description: Sets up one search monitor that reads the ad library every day for a niche, and tells what is new since the last read. Use when the person asks, in any language, to find new offers or ads of a niche every day, to keep watching a search ("find new offers every day", "monitor this search"), or asks what is new today in their niche.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Find new offers every day

@@ -73,7 +73,7 @@ LIST_CANDIDATES = """() => {
 FILL_FIELDS = """() => {
   const sample = (input) => {
     const hint = ((input.name || '') + ' ' + (input.placeholder || '') + ' ' + (input.id || '') + ' ' + (input.getAttribute('aria-label') || '') + ' ' + ((input.closest('label') || input.parentElement || {}).innerText || '').slice(0, 60)).toLowerCase();
-    if (input.type === 'email' || /e-?mail/.test(hint)) return 'maria.silva.teste@example.com';
+    if (input.type === 'email' || /e-?mail/.test(hint)) return 'maria.silva.test@example.com';
     if (input.type === 'tel' || /(tel|fone|whats|celular|phone)/.test(hint)) return '11987654321';
     if (/(idade|age)/.test(hint)) return '35';
     if (input.type === 'number') return '35';

@@ -1,8 +1,8 @@
 ---
-name: garimpar-ofertas-escaladas
-description: Finds the scaled direct-response offers of a niche and country in the open ad libraries (Meta and Google), ranked by active ads and days running, without big brands, shown as the ad grid or a table. Use when the person asks for scaled, validated, paused or winning offers or ads of a niche, "garimpar ofertas", or "ofertas escaladas de <nicho> no <país>".
+name: find-scaled-offers
+description: Finds the scaled direct-response offers of a niche and country in the open ad libraries (Meta and Google), ranked by active ads and days running, without big brands, shown as the ad grid or a table. Use when the person asks, in any language, for scaled, validated, paused or winning offers or ads of a niche, such as "find winning offers" or "scaled offers of <niche> in <country>".
 metadata:
-  version: "1.1.2"
+  version: "1.2.0"
 ---
 
 # Find scaled offers
@@ -11,7 +11,7 @@ Answer in the person's language, in plain words, short. Searching with these too
 
 ## 1. Ask only what is missing
 
-You need **niche** (or product words), **country** and **language**. Take them from the request ("emagrecimento no Brasil" is weight loss, BR, pt). Ask in one short question only for what is missing.
+You need **niche** (or product words), **country** and **language**. Take them from the request ("weight loss in Brazil" is weight loss, BR, pt). Ask in one short question only for what is missing.
 
 ## 2. Search the open libraries (everyone)
 
@@ -29,7 +29,7 @@ Also call `search_offers` with `stage: "scaled"`, `country`, `language`, `limit:
 
 ## 5. Show
 
-- If your app draws widgets (the OpenSpy ad grid), show the grid, with the tabs: **No ar** (`isActive`), **Validados** (`isActive` and `daysRunning` of 30 or more) and **Pausados** ("Rodou N dias · Pausou há M dias", from `daysRunning` and `lastSeenAt`).
+- If your app draws widgets (the OpenSpy ad grid), show the grid, with the tabs: **Running** (`isActive`), **Validated** (`isActive` and `daysRunning` of 30 or more) and **Paused** ("Ran N days · Paused M days ago", from `daysRunning` and `lastSeenAt`).
 - Otherwise a table: name, advertiser, platforms, active ads, days running, and for paused ones how long they ran and how long ago they stopped. One line below with how many offers were left out (big brands).
 - Show only what the tools returned. Never invent numbers.
 
@@ -38,8 +38,8 @@ Also call `search_offers` with `stage: "scaled"`, `country`, `language`, `limit:
 - **Validated only** or **paused only**: filter the same results by the tabs above.
 - **Look at the ads** of one offer: its `ads` with creative, text, dates and `libraryUrl`.
 - **Save**: `save_spy` for what the person wants to keep; `list_collections` and `create_collection` organize collections; `save_offer` and `save_ad` work for offers of our base (`inBase`). Saving is part of the subscription: if a save answers with `code: "paid_item"`, say so once, in one line, and go on without saving. Never push the plan.
-- **Minhas ofertas**: everything the person captured is kept there; `search_my_offers` finds it again and `get_my_offer` opens one.
-- **Analyse the funnel**: if you can run programs on the person's computer and the skill "ver-o-funil" is installed, use it. Otherwise, for an offer of our base (`inBase`), call `get_offer`: if the answer is a paid item (`code: "paid_item"`), say in one line that this part is in the paid plan, and offer the other steps.
+- **My offers**: everything the person captured is kept there; `search_my_offers` finds it again and `get_my_offer` opens one.
+- **Analyse the funnel**: if you can run programs on the person's computer and the skill "view-funnel" is installed, use it. Otherwise, for an offer of our base (`inBase`), call `get_offer`: if the answer is a paid item (`code: "paid_item"`), say in one line that this part is in the paid plan, and offer the other steps.
 - **Another niche or country**: search again.
 
-Say once, in one short line, the first time something is really saved: what the person spies is saved in "Minhas ofertas" and, once checked, in the common base.
+Say once, in one short line, the first time something is really saved: what the person spies is saved in "My offers" and, once checked, in the common base.

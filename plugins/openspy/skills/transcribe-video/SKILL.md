@@ -1,8 +1,8 @@
 ---
-name: transcrever-video
+name: transcribe-video
 description: Transcribes a sales video (VSL) or an ad's audio on the user's own computer, for free, and returns timed text. Use when the user asks to transcribe a video or to know what an ad says, and the OpenSpy base has no transcript for it yet.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 
 # Transcribe a video on this computer

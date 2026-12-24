@@ -11,17 +11,17 @@ from transcribe import build_transcript, timed_text  # noqa: E402
 class TranscribeShapeTest(unittest.TestCase):
     def test_segments_become_the_saved_shape_and_timed_text(self):
         segments = [
-            SimpleNamespace(start=0.0, end=2.4, text=" Olá, tudo bem?"),
+            SimpleNamespace(start=0.0, end=2.4, text=" Hello, how are you?"),
             SimpleNamespace(start=2.4, end=3.0, text="  "),
-            SimpleNamespace(start=65.2, end=70.0, text="Veja isto."),
+            SimpleNamespace(start=65.2, end=70.0, text="Look at this."),
         ]
-        transcript = build_transcript(segments, "pt", "faster-whisper-tiny", "https://x/v.mp4", "123")
+        transcript = build_transcript(segments, "en", "faster-whisper-tiny", "https://x/v.mp4", "123")
         self.assertEqual(transcript["kind"], "transcript")
         self.assertEqual(transcript["source"], "skill")
         self.assertEqual(transcript["adId"], "123")
-        self.assertEqual(transcript["text"], "Olá, tudo bem? Veja isto.")
+        self.assertEqual(transcript["text"], "Hello, how are you? Look at this.")
         self.assertEqual(len(transcript["segments"]), 2)
-        self.assertEqual(timed_text(transcript), "[0:00] Olá, tudo bem?\n[1:05] Veja isto.")
+        self.assertEqual(timed_text(transcript), "[0:00] Hello, how are you?\n[1:05] Look at this.")
 
 
 if __name__ == "__main__":

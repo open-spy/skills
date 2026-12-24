@@ -1,0 +1,29 @@
+# OpenSpy skills
+
+[OpenSpy](https://openspy.pro) helps you find and study direct-response offers that scale: ads, funnel and checkout. These skills teach Claude to do that work with you, in a conversation and in your language.
+
+## Skills
+
+- [**find-new-offers-daily**](plugins/openspy/skills/find-new-offers-daily/SKILL.md): Sets up a monitor that runs your search every day and shows what is new in your niche. Monitors are part of the paid plan.
+- [**find-scaled-offers**](plugins/openspy/skills/find-scaled-offers/SKILL.md): Finds the scaled offers of a niche and country in the open ad libraries, ranked by active ads and days running, without the big brands.
+- [**transcribe-video**](plugins/openspy/skills/transcribe-video/SKILL.md): Transcribes a sales video or an ad's audio on your own computer, for free, with the time of each line.
+- [**view-funnel**](plugins/openspy/skills/view-funnel/SKILL.md): Walks an offer's funnel in a browser on your own computer, for free, up to the checkout, and shows each page and the price.
+
+## Install
+
+**In the Claude app:** open Customize > Plugins > Add marketplace, paste `open-spy/skills` and install the `openspy` plugin.
+
+**In Claude Code:**
+
+```sh
+claude plugin marketplace add open-spy/skills
+claude plugin install openspy@openspy-skills
+```
+
+## Connect OpenSpy
+
+The skills use the OpenSpy connector to search, monitor and save offers. Sign in to your account and follow the steps in [Connect AI](https://openspy.pro/home?modal=ai). What runs on your computer (transcribing a video, walking a funnel) needs a Claude that can run programs on it.
+
+## About these files
+
+This repository is generated. Do not change files here: the next publish replaces them.

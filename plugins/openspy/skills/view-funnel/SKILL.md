@@ -1,8 +1,8 @@
 ---
-name: ver-o-funil
-description: Walks an offer's sales funnel (quiz, offer page, checkout) in a browser on the user's own computer, for free, and shows every step with the price and the checkout platform. Use when the user says "veja o funil deste anúncio: <link>", "see this funnel", or gives an ad link or page address and wants to know where it leads and what it costs.
+name: view-funnel
+description: Walks an offer's sales funnel (quiz, offer page, checkout) in a browser on the user's own computer, for free, and shows every step with the price and the checkout platform. Use when the user says, in any language, "see the funnel of this ad: <link>" or "see this funnel", or gives an ad link or page address and wants to know where it leads and what it costs.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 
 # See the funnel on this computer
@@ -11,7 +11,7 @@ Always answer the person in their own language, in plain words. The walk runs **
 
 ## When to use
 
-1. The request may come from the extension's button as a prompt like `veja o funil deste anúncio: <link>` (the link may carry an ad id, e.g. `ad_id=123456789012` or an Ads Library address). Use the first address in the message as the starting point.
+1. The request may come from the extension's button as a prompt like `see the funnel of this ad: <link>`, in any language (the link may carry an ad id, e.g. `ad_id=123456789012` or an Ads Library address). Use the first address in the message as the starting point.
 2. If you cannot run programs on the person's machine (Claude on the web), say in one line that this chat cannot walk the funnel, and offer what the OpenSpy tools already know about the offer (`get_offer`).
 3. Never buy anything, never type real personal or card data. The program stops at the checkout.
 
@@ -34,13 +34,13 @@ Always answer the person in their own language, in plain words. The walk runs **
 
 ## Show it in the chat
 
-Like the approved board (OpenSpy-v1-chat-claude-funil). First one line before the list: "Abri o funil no seu navegador. Vou passo a passo até o checkout e trago o print de cada página." (in the person's language). Then one card, titled **Ver o funil**, with the offer's name and the note "Na sua máquina · grátis". Under it, the steps in order, one row each:
+Write every label below in the person's language. First one line before the list: "I opened the funnel in your browser. I will go step by step to the checkout and bring a screenshot of each page." Then one card, titled **View the funnel**, with the offer's name and the note "On your computer · free". Under it, the steps in order, one row each:
 
-- the step's **name** in plain words, decided by you from its `text` (promise, proof, mechanism, offer, guarantee, price, checkout), e.g. "Quiz da idade metabólica", "Página da oferta"; the last row is "Checkout da Hotmart · R$ 5" (platform and price);
+- the step's **name** in plain words, decided by you from its `text` (promise, proof, mechanism, offer, guarantee, price, checkout), e.g. "Metabolic age quiz", "Offer page"; the last row is "Hotmart checkout · R$ 5" (platform and price);
 - the page's thumbnail (open the saved `screenshotPath` image) and under the name the short address without `https://` (e.g. `pay.hotmart.com/E99694970D`);
-- a quiz of many questions is **one** row ("Quiz, 15 perguntas"), not fifteen.
+- a quiz of many questions is **one** row ("Quiz, 15 questions"), not fifteen.
 
-End with the line "Fica no seu histórico, com os prints". No long text; never paste the page texts.
+End with the line "It stays in your history, with the screenshots". No long text; never paste the page texts.
 
 ## Save it
 
