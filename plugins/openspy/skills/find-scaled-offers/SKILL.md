@@ -2,7 +2,7 @@
 name: find-scaled-offers
 description: Finds the scaled direct-response offers of a niche and country in the open ad libraries (Meta and Google), ranked by active ads and days running, without big brands, shown as the ad grid or a table. Use when the person asks, in any language, for scaled, validated, paused or winning offers or ads of a niche, such as "find winning offers" or "scaled offers of <niche> in <country>".
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Find scaled offers
@@ -38,6 +38,7 @@ If it answers with `code: "not_available"`, or the tool is not there, this accou
 ## 6. Offer the next step (pick the ones that fit)
 
 - **Validated only** or **paused only**: filter the same results by the tabs above.
+- **Keep the search** to come back to it: `save_search` with the `search` object of the answer (skill "save-and-share"; part of the subscription).
 - **Look at the ads** of one offer: its `ads` with creative, text, dates and `libraryUrl`.
 - **Save**: `save_spy` for what the person wants to keep; `list_collections` and `create_collection` organize collections; `save_offer` and `save_ad` work for offers of our base (`inBase`), when the account has it. `list_saved_items` shows what is saved; to move, rename or remove it (`move_saved_items`, `rename_saved_item`, `remove_saved_items`), follow the skill `organize-saved`. Saving is part of the subscription: if a save answers with `code: "paid_item"`, say so once, in one line, and go on without saving. Never push the plan.
 - **My offers**: everything the person captured is kept there; `search_my_offers` finds it again and `get_my_offer` opens one.
