@@ -2,7 +2,7 @@
 name: find-scaled-offers
 description: Finds the scaled direct-response offers of a niche and country in the open ad libraries (Meta and Google), ranked by active ads and days running, without big brands, shown as the ad grid or a table. Use when the person asks, in any language, for scaled, validated, paused or winning offers or ads of a niche, such as "find winning offers" or "scaled offers of <niche> in <country>".
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Find scaled offers
@@ -23,9 +23,11 @@ Call `search_ad_libraries` with `query` (the niche in the language of the countr
 2. Active offers (`isActive`) first, by `activeAds` highest first; break ties with `daysRunning`. Paused offers come after, by `daysRunning`.
 3. Keep the 10 best.
 
-## 4. If the account is paid, add our base
+## 4. If the account has our base, add it
 
-Also call `search_offers` with `stage: "scaled"`, `country`, `language`, `limit: 24` and `niche` (or `text` when `niche` returns nothing), then merge with step 3 by domain; the base adds score, checkout and weekly change. If it answers with `code: "paid_item"` (or `full_base`), ignore it silently and keep the library results. Never push the plan.
+Skip this step when `search_offers` is not among your tools. Otherwise also call `search_offers` with `stage: "scaled"`, `country`, `language`, `limit: 24` and `niche` (or `text` when `niche` returns nothing), then merge with step 3 by domain; the base adds score, checkout and weekly change. If it answers with `code: "paid_item"` (or `full_base`), ignore it silently and keep the library results. Never push the plan.
+
+If it answers with `code: "not_available"`, or the tool is not there, this account does not have our base for now: keep the results of step 2, and do not call it again. To bring more, use what the account has: `search_my_offers` (what the person captured), `list_saved_offers` (what they saved) and `list_monitors` with `get_search_monitor` (what their monitors found). Mention the base only if the person asks for it, in one line, and never as something to buy.
 
 ## 5. Show
 
@@ -37,9 +39,9 @@ Also call `search_offers` with `stage: "scaled"`, `country`, `language`, `limit:
 
 - **Validated only** or **paused only**: filter the same results by the tabs above.
 - **Look at the ads** of one offer: its `ads` with creative, text, dates and `libraryUrl`.
-- **Save**: `save_spy` for what the person wants to keep; `list_collections` and `create_collection` organize collections; `save_offer` and `save_ad` work for offers of our base (`inBase`). Saving is part of the subscription: if a save answers with `code: "paid_item"`, say so once, in one line, and go on without saving. Never push the plan.
+- **Save**: `save_spy` for what the person wants to keep; `list_collections` and `create_collection` organize collections; `save_offer` and `save_ad` work for offers of our base (`inBase`), when the account has it. Saving is part of the subscription: if a save answers with `code: "paid_item"`, say so once, in one line, and go on without saving. Never push the plan.
 - **My offers**: everything the person captured is kept there; `search_my_offers` finds it again and `get_my_offer` opens one.
-- **Analyse the funnel**: if you can run programs on the person's computer and the skill "view-funnel" is installed, use it. Otherwise, for an offer of our base (`inBase`), call `get_offer`: if the answer is a paid item (`code: "paid_item"`), say in one line that this part is in the paid plan, and offer the other steps.
+- **Analyse the funnel**: if you can run programs on the person's computer and the skill "view-funnel" is installed, use it. Otherwise, for an offer of our base (`inBase`), call `get_offer`: if the answer is a paid item (`code: "paid_item"`), say in one line that this part is in the paid plan, and offer the other steps. If it answers `code: "not_available"` or that the offer was not found, this account cannot open it here: say so in one line and offer the other steps.
 - **Another niche or country**: search again.
 
 Say once, in one short line, the first time something is really saved: what the person spies is saved in "My offers" and, once checked, in the common base.
