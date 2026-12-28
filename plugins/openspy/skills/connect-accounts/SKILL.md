@@ -2,7 +2,7 @@
 name: connect-accounts
 description: Links the person's Instagram, Facebook or WhatsApp account to OpenSpy, so the ads they send from there are saved, connects their own WhatsApp number to talk to sellers, and teaches how to use both. Use when the person asks, in any language, to connect, link, change, reconnect or remove an account or a number, how to send an ad to OpenSpy, or about "Responder sozinho".
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Connect accounts
@@ -37,10 +37,12 @@ Before pairing:
 - Say that the connection is **not an official WhatsApp one**, so they should use a number only for this, not their personal one.
 - If `isAvailable` is false, say it cannot be done right now. If `numbersAllowedByPlan` is 0, say once that it is part of the paid plan.
 - If the numbers already reach `numbersAllowedByPlan`, say that one must be disconnected first.
-- Ask for the phone with its country calling code, and in which country they are now. Never guess the country.
+- Ask in which country they are now. Never guess the country.
 - Make sure the phone is in their hand.
 
-Then call `pair_whatsapp_number` with `phone` and `country`. Give the 8-letter code and say where to type it on the phone: WhatsApp, Linked devices, Link a device, Link with phone number. When they say it was typed, call `check_whatsapp_pairing`. While it is `linking`, tell them to wait a moment and check again when they reply, until it is `connected`. Ask for a new code only after the old one ran out (`codeValidForSeconds`), since a new call throws the old one away.
+**By QR**, only when this app draws the OpenSpy widgets and the person prefers to read a QR (it needs another screen than the phone's): call `show_whatsapp_qr` with `country` (and the `numberId` of a dropped one). The card in the chat shows the QR, follows the pairing and makes a new one when it runs out, so do not check or call it again by yourself. If they see no QR, use the code.
+
+**By code**, otherwise: ask for the phone with its country calling code. Then call `pair_whatsapp_number` with `phone` and `country`. Give the 8-letter code and say where to type it on the phone: WhatsApp, Linked devices, Link a device, Link with phone number. When they say it was typed, call `check_whatsapp_pairing`. While it is `linking`, tell them to wait a moment and check again when they reply, until it is `connected`. Ask for a new code only after the old one ran out (`codeValidForSeconds`), since a new call throws the old one away.
 
 A `dropped` number is reconnected with `pair_whatsapp_number` and its `numberId`, again with the phone in hand.
 
