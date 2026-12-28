@@ -2,7 +2,7 @@
 name: find-new-offers-daily
 description: Sets up one search monitor that reads the ad library every day for a niche, and tells what is new since the last read. Use when the person asks, in any language, to find new offers or ads of a niche every day, to keep watching a search ("find new offers every day", "monitor this search"), or asks what is new today in their niche.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Find new offers every day
@@ -20,7 +20,7 @@ You need the **niche** (or product words) and the **countries**. Take them from 
 - **5 to 10 terms**, in the language of the ads of those countries: the product, the problem it solves, the promise, the words buyers use. Keep them specific, so big brands and unrelated ads stay out. Each term is at most 100 characters.
 - **Countries** as two-letter codes (`BR`, `US`, `MX`), only the ones they sell or look in, at most 10.
 - Each term is searched in each country, so keep terms times countries around 12 or less (for example 6 terms and 2 countries). Above that, each pair is read less often.
-- Optional first look: one or two `search_ad_libraries` calls to check that the words bring the right ads, then drop the words that bring noise. It spends credits on a paid account.
+- Optional first look: one or two `search_ad_libraries` calls to check that the words bring the right ads, then drop the words that bring noise. Each search takes one of the day's searches; `get_more_library_results` reads further into one search.
 
 ## 3. Create one monitor, not many
 
@@ -46,7 +46,7 @@ Only when the person asks.
 
 ## 6. Offer to follow one offer fully
 
-For an offer that looks good, offer a full monitor of it (ads, pages and changes over time). It uses one more of the plan's monitors, so ask first, then call `create_monitor` with `link` set to that offer's `url`. If it answers `alreadyMonitored`, nothing was spent. `save_spy` only keeps it, free.
+For an offer that looks good, offer a full monitor of it (ads, pages and changes over time). It uses one more of the plan's monitors, so ask first, then call `create_monitor` with `link` set to that offer's `url`. If it answers `alreadyMonitored`, nothing was spent. `save_spy` only keeps it, free. To understand an offer of our base first, follow the skill "study-offer" (it starts with `get_offer`).
 
 Once in a conversation, after answering, check `list_social_accounts` (if you have it) and, when no network is linked, offer to link one so they can send ads to OpenSpy from there (skill "connect-accounts"). A code already waiting is resumed, not offered as new.
 
