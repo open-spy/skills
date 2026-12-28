@@ -7,6 +7,8 @@
 - [**connect-accounts**](plugins/openspy/skills/connect-accounts/SKILL.md): Links your social accounts and your own WhatsApp number, one step at a time, and teaches how to use them.
 - [**find-new-offers-daily**](plugins/openspy/skills/find-new-offers-daily/SKILL.md): Sets up a monitor that runs your search every day and shows what is new in your niche. Monitors are part of the paid plan.
 - [**find-scaled-offers**](plugins/openspy/skills/find-scaled-offers/SKILL.md): Finds the scaled offers of a niche and country in the open ad libraries, ranked by active ads and days running, without the big brands.
+- [**follow-monitors**](plugins/openspy/skills/follow-monitors/SKILL.md): Tells how your monitors are, explains each number and pauses, renames or deletes them when you say so. Monitors are part of the paid plan.
+- [**organize-saved**](plugins/openspy/skills/organize-saved/SKILL.md): Finds what you saved, proposes how to organize it in collections and applies it, asking before anything is removed. Saving a new link is part of the paid plan.
 - [**transcribe-video**](plugins/openspy/skills/transcribe-video/SKILL.md): Transcribes a sales video or an ad's audio on your own computer, for free, with the time of each line.
 - [**view-funnel**](plugins/openspy/skills/view-funnel/SKILL.md): Walks an offer's funnel in a browser on your own computer, for free, up to the checkout, and shows each page and the price.
 
