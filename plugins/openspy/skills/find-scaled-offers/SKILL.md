@@ -2,7 +2,7 @@
 name: find-scaled-offers
 description: Finds the scaled direct-response offers of a niche and country in the open ad libraries (Meta and Google), ranked by active ads and days running, without big brands, shown as the ad grid or a table. Use when the person asks, in any language, for scaled, validated, paused or winning offers or ads of a niche, such as "find winning offers" or "scaled offers of <niche> in <country>".
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Find scaled offers
@@ -45,3 +45,5 @@ If it answers with `code: "not_available"`, or the tool is not there, this accou
 - **Another niche or country**: search again.
 
 Say once, in one short line, the first time something is really saved: what the person spies is saved in "My offers" and, once checked, in the common base.
+
+Once in a conversation, after answering, check `list_social_accounts` (if you have it) and, when no network is linked, offer to link one so they can send ads to OpenSpy from there (skill "connect-accounts"). A code already waiting is resumed, not offered as new.

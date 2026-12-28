@@ -4,6 +4,7 @@
 
 ## Skills
 
+- [**connect-accounts**](plugins/openspy/skills/connect-accounts/SKILL.md): Links your social accounts and your own WhatsApp number, one step at a time, and teaches how to use them.
 - [**find-new-offers-daily**](plugins/openspy/skills/find-new-offers-daily/SKILL.md): Sets up a monitor that runs your search every day and shows what is new in your niche. Monitors are part of the paid plan.
 - [**find-scaled-offers**](plugins/openspy/skills/find-scaled-offers/SKILL.md): Finds the scaled offers of a niche and country in the open ad libraries, ranked by active ads and days running, without the big brands.
 - [**transcribe-video**](plugins/openspy/skills/transcribe-video/SKILL.md): Transcribes a sales video or an ad's audio on your own computer, for free, with the time of each line.

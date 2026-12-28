@@ -2,7 +2,7 @@
 name: find-new-offers-daily
 description: Sets up one search monitor that reads the ad library every day for a niche, and tells what is new since the last read. Use when the person asks, in any language, to find new offers or ads of a niche every day, to keep watching a search ("find new offers every day", "monitor this search"), or asks what is new today in their niche.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Find new offers every day
@@ -39,6 +39,8 @@ Give the `pageUrl` and say that the first read is running: on the first day ever
 ## 5. Offer to follow one offer fully
 
 For an offer that looks good, offer a full monitor of it (ads, pages and changes over time). It uses one more of the plan's monitors, so ask first, then call `create_monitor` with `link` set to that offer's `url`. If it answers `alreadyMonitored`, nothing was spent. `save_spy` only keeps it, free.
+
+Once in a conversation, after answering, check `list_social_accounts` (if you have it) and, when no network is linked, offer to link one so they can send ads to OpenSpy from there (skill "connect-accounts"). A code already waiting is resumed, not offered as new.
 
 ## When the account cannot monitor
 
