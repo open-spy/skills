@@ -13,7 +13,7 @@ If a tool answers `code: "paid_item"`, say once, in one line, that monitoring is
 
 ## 1. Start with the list
 
-Call `list_monitors`. Say first, in one or two lines:
+Call `list_monitors`. When the person asks for only some of them or for an order, pass `types`, `situations`, `leadsTo` or `order` instead of sorting by hand. Say first, in one or two lines:
 
 - **what is paused** (`status` `paused` or `autoPaused`) and why;
 - **what stopped reading or left the air** (`hasLeftTheAir`: the post no longer opens);
