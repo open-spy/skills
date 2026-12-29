@@ -20,7 +20,7 @@ Read only the parts the person asks for, one at a time. For "study this offer", 
 1. **What it sells and to whom**: `get_offer` (promise, angle, price, countries, niche, who runs it).
 2. **Score**: `get_offer_score`, with what pulls it up and what pulls it down.
 3. **Tests**: `get_offer_tests`. To read a tested creative whole, pass its `adId` in `adIds` to `get_offer_tests` again, not to `get_ad`.
-4. **Funnel**: `get_offer_funnel`, page by page: price, checkout, cloaker and front page. Pass `funnelId` for another funnel. `get_offer_page_text` gives what the pages say (when `isCut`, `get_offer_materials` has the whole file); `get_offer_materials` gives download links that last 1 hour.
+4. **Funnel**: `get_offer_funnel`, page by page: price, checkout, cloaker and front page; when a page is an automatic chat, its `chat` is the whole conversation (read it as the sales argument, message by message). Pass `funnelId` for another funnel. `get_offer_page_text` gives what the pages say (when `isCut`, `get_offer_materials` has the whole file); `get_offer_materials` gives download links that last 1 hour.
 5. **Seller's conversation**: `get_offer_conversation`. No `conversation` means there is none; say so.
 6. **Ads**: `list_ads` (24 a page, `nextCursor` for more), then `get_ad` for one ad's video, what it says and its engagement over time. If the speech is still being read, ask again in a few minutes.
 7. **Growth**: `get_offer_growth` (30 or 90 days).
