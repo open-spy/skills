@@ -2,7 +2,7 @@
 name: follow-monitors
 description: Tells how the person's OpenSpy monitors are doing and changes them. Use when the person asks, in any language, how their monitors are, to open one or see what changed, or to pause, resume, rename, change the link of or delete a monitor. For what a search monitor found, use find-new-offers-daily.
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Follow the monitors
@@ -16,7 +16,8 @@ If a tool answers `code: "paid_item"`, say once, in one line, that monitoring is
 Call `list_monitors`. When the person asks for only some of them or for an order, pass `types`, `situations`, `leadsTo` or `order` instead of sorting by hand. Say first, in one or two lines:
 
 - **what is paused** (`status` `paused` or `autoPaused`) and why;
-- **what stopped reading or left the air** (`hasLeftTheAir`: the post no longer opens);
+- **what left the air** (`hasLeftTheAir`: the post no longer opens; for a post that runs as an ad, the ad was taken down), with the day of its last numbers (`lastOpenedPostDay`);
+- **what could not be read** (`unreadSince`: the numbers are from that day, it is tried again every day, and it did not leave the air);
 - **how many monitors the plan has left** (`planMonitors.left`; without `planMonitors` there is no limit).
 
 Why it is paused:
