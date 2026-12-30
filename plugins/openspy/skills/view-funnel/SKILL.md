@@ -2,7 +2,7 @@
 name: view-funnel
 description: Walks an offer's sales funnel (quiz, offer page, checkout) in a browser on the user's own computer, for free, and shows every step with the price and the checkout platform. Use when the user says, in any language, "see the funnel of this ad: <link>" or "see this funnel", or gives an ad link or page address and wants to know where it leads and what it costs.
 metadata:
-  version: "1.3.0"
+  version: "1.6.0"
 ---
 
 # See the funnel on this computer
@@ -12,7 +12,7 @@ Always answer the person in their own language, in plain words. The walk runs **
 ## When to use
 
 1. The request may come from the extension's button as a prompt like `see the funnel of this ad: <link>`, in any language (the link may carry an ad id, e.g. `ad_id=123456789012` or an Ads Library address). Use the first address in the message as the starting point.
-2. If you cannot run programs on the person's machine (Claude on the web), say in one line that this chat cannot walk the funnel, and offer what the OpenSpy tools already know about the offer: `get_offer_funnel` for its pages and prices, `get_offer` for what it sells, or the whole study with the skill "study-offer". If that answers `code: "not_available"` or that the offer was not found, this account cannot open it there: offer instead a live search of the ad libraries (`search_ad_libraries`), what the person captured (`search_my_offers`, `get_my_offer`), what they saved (`list_saved_offers`) or their monitors (`list_monitors`). Never present it as something to buy.
+2. If you cannot run programs on the person's machine (Claude on the web), say in one line that this chat cannot walk the funnel, and offer what the OpenSpy tools already know about the offer: `get_offer_funnel` for its pages and prices (when a funnel has `incompleteReason`, say that the capture may lack steps, and why), the extras its checkout offers beside the product (`checkoutExtras`) and, when the page sells several, its plans with where each button leads (`plans`; a null address means the page does not show it: say so, never guess it), the offers that pop-ups showed over a page (`offerWindows`: a discount, a wheel, an exit offer; its price is the pop-up's, never the page's), on a quiz page the question, its options and the answer picked when the funnel was captured (`quizStep`; an empty or missing value is unknown, never guess it) and the pages each video shows on (`pagePositions`), `get_offer` for what it sells, or the whole study with the skill "study-offer". If that answers `code: "not_available"` or that the offer was not found, this account cannot open it there: offer instead a live search of the ad libraries (`search_ad_libraries`), what the person captured (`search_my_offers`, `get_my_offer`), what they saved (`list_saved_offers`) or their monitors (`list_monitors`). Never present it as something to buy.
 3. Never buy anything, never type real personal or card data. The program stops at the checkout.
 
 ## Steps
